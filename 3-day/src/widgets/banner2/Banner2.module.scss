@@ -1,0 +1,155 @@
+.about {
+    --green: #244d4d;
+
+    display: grid;
+    grid-template-columns: minmax(0, 600fr) minmax(0, 438fr);
+    column-gap: clamp(40px, 11.13vw, 130px);
+    align-items: start;
+    width: calc(100% - 40px);
+    max-width: 1168px;
+    min-height: 612px;
+    margin: 120px auto 0;
+}
+
+.imageFrame {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 20px -36px -36px 0;
+        background: #e3e9e6;
+        content: '';
+    }
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.content {
+    padding-top: 50px;
+    color: #404040;
+}
+
+.title {
+    margin: 0 0 16px;
+    color: var(--green, #154444);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.description,
+.featureDescription {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.description {
+    margin-bottom: 32px;
+    font-size: 20px;
+    line-height: 25px;
+}
+
+.features {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.iconWrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    color: var(--green, #154444);
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.8;
+}
+
+.freeLabel {
+    position: absolute;
+    top: -4px;
+    left: 3px;
+    padding: 0 2px;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 12px;
+}
+
+.featureTitle {
+    margin: 0 0 8px;
+    color: var(--green, #154444);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.featureDescription {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+@media (max-width: 800px) {
+    .about {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+        min-height: 0;
+        margin-top: 80px;
+    }
+
+    .imageFrame {
+        width: min(100%, 600px);
+    }
+
+    .content {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .about {
+        width: calc(100% - 32px);
+        gap: 36px;
+        margin-top: 64px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .feature {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .icon {
+        width: 40px;
+        height: 40px;
+    }
+}
