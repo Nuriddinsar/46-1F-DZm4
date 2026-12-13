@@ -1,0 +1,120 @@
+body {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.product-card {
+  box-sizing: border-box;
+  width: 250px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background: #f3f3f3;
+}
+
+.product-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.product-card__title,
+.product-card__description,
+.product-card__meta {
+  margin: 0;
+}
+
+.product-card__title {
+  min-height: 34px;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 20px;
+}
+
+.product-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 32px;
+  max-height: 32px;
+  color: #666;
+  font-size: 13px;
+  line-height: 16px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.product-card__description-wrap {
+  position: relative;
+}
+
+
+
+.product-card__description--open {
+  max-height: none;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.product-card__description-button {
+  position: absolute;
+  right: 0;
+  bottom: -18px;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.product-card__price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.product-card__price strong {
+  color: #111;
+}
+
+.product-card__price em {
+  color: #b42318;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.product-card__meta {
+  color: #444;
+  font-size: 14px;
+  line-height: 17px;
+  word-break: break-word;
+  max-width: 142px;
+}
+
+.product-card__meta--nowrap {
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 82px;
+}
+
+.product-card__meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
