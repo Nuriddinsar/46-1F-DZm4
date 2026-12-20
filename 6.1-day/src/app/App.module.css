@@ -1,0 +1,116 @@
+.page {
+    min-height: 100vh;
+    padding: clamp(2.5rem, 7vw, 5rem) 1.25rem 5rem;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(255 215 0 / 8%), transparent 42%),
+        #080808;
+}
+
+.container {
+    width: min(100%, 56rem);
+    margin: 0 auto;
+}
+
+.header {
+    margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+    display: inline-flex;
+    padding: 0.4rem 0.75rem;
+    color: #facc15;
+    border: 1px solid rgb(250 204 21 / 24%);
+    border-radius: 999px;
+    background: rgb(250 204 21 / 6%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.title {
+    margin-top: 1rem;
+    color: #fafafa;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+.subtitle {
+    max-width: 38rem;
+    margin-top: 0.85rem;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.formSection {
+    margin-bottom: 3.25rem;
+}
+
+.sectionHeading,
+.listHeading {
+    margin-bottom: 1rem;
+}
+
+.sectionTitle {
+    color: #f4f4f5;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.sectionDescription {
+    margin-top: 0.35rem;
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.listHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.count {
+    flex-shrink: 0;
+    padding: 0.45rem 0.75rem;
+    color: #facc15;
+    border: 1px solid rgb(250 204 21 / 18%);
+    border-radius: 999px;
+    background: rgb(250 204 21 / 6%);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.emptyState {
+    padding: 2rem 1.5rem;
+    border: 1px dashed rgb(255 255 255 / 14%);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 3%);
+    text-align: center;
+}
+
+.emptyTitle {
+    color: #e4e4e7;
+    font-weight: 600;
+}
+
+@media (max-width: 560px) {
+    .page {
+        padding: 2.5rem 1rem 3.5rem;
+    }
+
+    .header {
+        margin-bottom: 2rem;
+    }
+
+    .formSection {
+        margin-bottom: 2.5rem;
+    }
+
+    .listHeading {
+        align-items: flex-start;
+    }
+}

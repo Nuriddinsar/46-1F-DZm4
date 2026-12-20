@@ -1,0 +1,17 @@
+{
+  "todos": [
+    {
+      "title": "1",
+      "description": "vfsbsxbfx",
+      "completed": false,
+      "id": "qBlodhq53BQ"
+    },
+    {
+      "title": "1.2",
+      "description": "vfsbsxbfx",
+      "completed": false,
+      "id": "Nt3xQ1Bto9c"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
