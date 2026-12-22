@@ -7,7 +7,7 @@ export const Cart = ({ products, onRemove, onEdit }) => {
   const [editingProduct, setEditingProduct] = useState(null);
 
   if (products.length === 0) {
-    return <p className={s.empty}>Товаров пока нет</p>;
+    return <p className={s.empty}>Ничего не найдено</p>;
   }
 
   return (
