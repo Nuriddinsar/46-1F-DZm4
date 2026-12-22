@@ -1,0 +1,33 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Беспроводные наушники",
+      "price": "2490",
+      "description": "Комфортные наушники с чистым звучанием.",
+      "img": "https://picsum.photos/id/1/600/400"
+    },
+    {
+      "id": "2",
+      "title": "Умные часы",
+      "price": "3990",
+      "description": "Часы для спорта, уведомлений и ежедневного использования.",
+      "img": "https://picsum.photos/id/20/600/400"
+    },
+    {
+      "id": "3",
+      "title": "Портативная колонка",
+      "price": "1890",
+      "description": "Компактная колонка с мощным и насыщенным звуком.",
+      "img": "https://picsum.photos/id/96/600/400"
+    },
+    {
+      "id": "4",
+      "title": "Игровая мышь",
+      "price": "1290",
+      "description": "Точная мышь с эргономичным корпусом.",
+      "img": "https://picsum.photos/id/180/600/400"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
