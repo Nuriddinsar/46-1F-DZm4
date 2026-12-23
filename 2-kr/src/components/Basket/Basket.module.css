@@ -1,0 +1,227 @@
+.floatingButton {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1001;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(15 23 42 / 28%);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.floatingButton:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+}
+
+.floatingButton:focus-visible,
+.closeButton:focus-visible,
+.clearButton:focus-visible,
+.removeButton:focus-visible,
+.quantityButton:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.cartIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.basketPanel {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  height: min(80vh, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+  color: #1f2937;
+  text-align: left;
+  box-shadow: 0 12px 36px rgb(15 23 42 / 24%);
+}
+
+.basketHeader {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.basketTopLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.basketHeader p {
+  font-weight: 600;
+}
+
+.basketTitle {
+  margin: 0;
+  color: inherit;
+  font-size: 20px;
+}
+
+.closeButton {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: #e5e7eb;
+}
+
+.clearButton,
+.removeButton,
+.quantityButton {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+  cursor: pointer;
+}
+
+.clearButton,
+.removeButton {
+  padding: 6px 10px;
+}
+
+.clearButton {
+  width: 100%;
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.clearButton:hover {
+  background: #1d4ed8;
+}
+
+.emptyMessage {
+  margin: 16px 0 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #6b7280;
+  text-align: center;
+}
+
+.cartList {
+  display: grid;
+  align-content: start;
+  flex: 1 1 auto;
+  gap: 12px;
+  min-height: 0;
+  margin: 16px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  list-style: none;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.itemImage {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  object-fit: cover;
+}
+
+.cartItemDetails {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+.cartItemName {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.quantityControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantityButton {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+
+.removeButton:hover,
+.quantityButton:hover {
+  background: #f3f4f6;
+}
+
+@media (max-width: 760px) {
+  .floatingButton {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .basketPanel {
+    right: 16px;
+    bottom: 92px;
+    width: calc(100vw - 32px);
+    height: min(80vh, calc(100vh - 112px));
+  }
+}
