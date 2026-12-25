@@ -1,0 +1,94 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1126px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 56px);
+  text-align: left;
+}
+
+.intro {
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 14px;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: 0 16px 30px rgb(0 0 0 / 12%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 20vw, 240px);
+  box-sizing: border-box;
+  padding: 18px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.details {
+  padding: 22px 24px 24px;
+}
+
+.productName {
+  margin: 0 0 8px;
+  color: var(--text-h);
+  font-size: 1.15rem;
+}
+
+.price {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
