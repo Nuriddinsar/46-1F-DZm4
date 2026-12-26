@@ -1,11 +1,18 @@
+import { useState } from "react";
 import { Form } from "../components/Form/Form";
+import { Search } from "../components/Search/Search";
 import { TodoList } from "../components/TodoList/TodoList";
 import { useTodos } from "../hooks/useTodos";
 import s from "./App.module.css";
 
 export const App = () => {
     const { addTodo, todos, removeTodo, editTodo, toggleTodo } = useTodos();
+    const [searchQuery, setSearchQuery] = useState("");
     const completedCount = todos.filter((todo) => todo.completed).length;
+    const uncompletedCount = todos.length - completedCount;
+    const filteredTodos = todos.filter((todo) =>
+        todo.title.toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase())
+    );
 
     return (
         <main className={s.page}>
@@ -31,6 +38,7 @@ export const App = () => {
                 </section>
 
                 <section className={s.listSection} aria-labelledby="todo-list-title">
+                    <Search value={searchQuery} onChange={setSearchQuery} />
                     <div className={s.listHeading}>
                         <div>
                             <h2 className={s.sectionTitle} id="todo-list-title">
@@ -45,20 +53,30 @@ export const App = () => {
                             <span className={s.completedCount}>
                                 Сделано: {completedCount}
                             </span>
+                            <span className={s.uncompletedCount}>
+                                Осталось: {uncompletedCount}
+                            </span>
                         </div>
                     </div>
-                    {todos.length > 0 ? (
+                    {filteredTodos.length > 0 ? (
                         <TodoList
-                            todos={todos}
+                            todos={filteredTodos}
                             removeTodo={removeTodo}
                             editTodo={editTodo}
                             toggleTodo={toggleTodo}
                         />
-                    ) : (
+                    ) : todos.length === 0 ? (
                         <div className={s.emptyState}>
                             <p className={s.emptyTitle}>Пока нет задач</p>
                             <p className={s.sectionDescription}>
                                 Добавь первую задачу с помощью формы выше.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className={s.emptyState}>
+                            <p className={s.emptyTitle}>Ничего не найдено</p>
+                            <p className={s.sectionDescription}>
+                                Попробуй изменить запрос поиска.
                             </p>
                         </div>
                     )}
