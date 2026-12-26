@@ -13,3 +13,8 @@ export const createTodo = async (todo) => {
 export const deleteTodo = async (id) => {
     await $api.delete(`/todos/${id}`);
 };
+
+export const updateTodo = async (id, updates) => {
+    const { data } = await $api.patch(`/todos/${id}`, updates);
+    return data;
+};

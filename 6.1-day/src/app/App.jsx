@@ -4,7 +4,8 @@ import { useTodos } from "../hooks/useTodos";
 import s from "./App.module.css";
 
 export const App = () => {
-    const { addTodo, todos, removeTodo } = useTodos();
+    const { addTodo, todos, removeTodo, editTodo, toggleTodo } = useTodos();
+    const completedCount = todos.filter((todo) => todo.completed).length;
 
     return (
         <main className={s.page}>
@@ -39,10 +40,20 @@ export const App = () => {
                                 Твои текущие планы
                             </p>
                         </div>
-                        <span className={s.count}>Всего: {todos.length}</span>
+                        <div className={s.counts}>
+                            <span className={s.count}>Всего: {todos.length}</span>
+                            <span className={s.completedCount}>
+                                Сделано: {completedCount}
+                            </span>
+                        </div>
                     </div>
                     {todos.length > 0 ? (
-                        <TodoList todos={todos} removeTodo={removeTodo} />
+                        <TodoList
+                            todos={todos}
+                            removeTodo={removeTodo}
+                            editTodo={editTodo}
+                            toggleTodo={toggleTodo}
+                        />
                     ) : (
                         <div className={s.emptyState}>
                             <p className={s.emptyTitle}>Пока нет задач</p>

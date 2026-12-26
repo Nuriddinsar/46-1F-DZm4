@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createTodo, deleteTodo, getTodos } from "../api/requests";
+import { createTodo, deleteTodo, getTodos, updateTodo } from "../api/requests";
 
 export const useTodos = () => {
     const [todos, setTodos] = useState([]);
@@ -33,10 +33,27 @@ export const useTodos = () => {
         }
     };
 
+    const editTodo = async (id, updates) => {
+        try {
+            const updated = await updateTodo(id, updates);
+            setTodos((prev) =>
+                prev.map((todo) => (todo.id === id ? updated : todo))
+            );
+            return true;
+        } catch (err) {
+            console.error("Ошибка при изменении задачи:", err);
+            return false;
+        }
+    };
+
+    const toggleTodo = async (id, completed) => {
+        return editTodo(id, { completed });
+    };
+
     useEffect(() => {
         fetchTodos();
     }, [])
 
-    return { todos, addTodo, removeTodo }
+    return { todos, addTodo, removeTodo, editTodo, toggleTodo }
 
 };
